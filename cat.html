@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title> Clock PM</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f0f0;
+}
+#clock {
+  font-size: 5em;
+  font-weight: bold;
+  color: #ff0000;
+}
+</style>
+</head>
+<body>
+
+<div id="clock"></div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  let hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+
+  // แปลงรูปแบบชั่วโมง 24 ชั่วโมงเป็น 12 ชั่วโมง
+  hours = hours % 12;
+  hours = hours ? hours : 12; // ถ้าเป็น 0 จะแสดงเป็น 12
+
+  // เติมเลข 0 นำหน้า (เช่น 05 แทน 5)
+  const formattedMinutes = minutes < 10 ? '0' + minutes : minutes;
+  const formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+
+  const timeString = `${hours}:${formattedMinutes}:${formattedSeconds} ${ampm}`;
+  document.getElementById('clock').innerHTML = timeString;
+}
+
+// เรียกใช้ฟังก์ชัน updateClock() ทันทีเพื่อแสดงเวลาเริ่มต้น
+updateClock();
+
+// ตั้งค่าให้ฟังก์ชัน updateClock() ทำงานทุกๆ 1 วินาที
+setInterval(updateClock, 1000);
+</script>
+
+</body>
+</html>
